@@ -103,7 +103,8 @@ El ciclo de desarrollo de SIPTA adopta formalmente los estándares de ingenierí
 
 * **RNF-001 (Rendimiento del Pipeline)**: El pipeline completo de ingesta, validación, integración y cálculo del IPT se ejecuta en $< 60$ segundos.
 * **RNF-002 (Portabilidad y Cero Dependencias Comerciales)**: El Dashboard Web GIS se distribuye como un archivo HTML autónomo sin requerir licenciamiento ArcGIS o servidores backend dedicados.
-* **RNF-003 (Rigor Estadístico Certificado)**: Cumplimiento de umbrales VIF $< 10.0$, no compensatoriedad y estimación de intervalos de confianza al 95% $\text{IC}_{95\%}$
+* **RNF-003 (Rigor Estadístico Certificado)**: Cumplimiento de umbrales VIF $< 10.0$, no compensatoriedad y estimación de intervalos de confianza al 95% $$\text{IC}_{95\%}$$
+
 mediante remuestreo Bootstrap.
 * **RNF-004 (Calidad de Código y Cobertura)**: 100% de pruebas unitarias aprobadas (193/193 tests) bajo el framework `pytest`.
 
