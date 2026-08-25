@@ -9,7 +9,7 @@
 
 El **Índice de Priorización Territorial (IPT)** es un indicador compuesto sintético diseñado bajo las directrices del *Handbook on Constructing Composite Indicators* de la **OCDE / Joint Research Centre (JRC)**. 
 
-El modelo sintetiza variables heterogéneas (tasas per cápita, densidades espaciales y promedios estandarizados) en un puntaje continuo en la escala $[0, 100]$, donde un mayor puntaje refleja una **mayor urgencia de atención y priorización de inversión pública**.
+El modelo sintetiza variables heterogéneas (tasas per cápita, densidades espaciales y promedios estandarizados) en un puntaje continuo en la escala `[0, 100]`, donde un mayor puntaje refleja una **mayor urgencia de atención y priorización de inversión pública**.
 
 ```mermaid
 graph TD
@@ -53,18 +53,18 @@ A continuación se detalla la formulación de cada indicador base integrado en e
 
 | Código | Dimensión | Indicador Base | Fórmula Matemática | Polaridad | Fuente Oficial |
 |:---:|---|---|---|:---:|---|
-| `EDU-001` | **Educación** | Cupos escolares por 1k hab (5–17 años) | $$t_{\text{edu}} = \frac{\text{Cupos Regular SED}}{\text{Pob. 5–17 años}} \times 1\,000$$ | Inversa | SED / DANE |
-| `SAL-001` | **Salud** | Sedes IPS por 10k habitantes | $$t_{\text{ips}} = \frac{\text{Sedes IPS (REPS)}}{\text{Población Total}} \times 10\,000$$ | Inversa | SDS / REPS |
-| `MOV-001` | **Movilidad** | Densidad de estaciones y paraderos | $$d_{\text{mov}} = \frac{\text{Estaciones TM} + \text{Paraderos SITP}}{\text{Área Localidad (km}^2\text{)}}$$ | Inversa | TransMilenio / IDECA |
-| `AMB-001` | **Ambiente** | Conflictos ambientales SAC por km² | $$d_{\text{sac}} = \frac{\text{Eventos de Conflicto SAC}}{\text{Área Localidad (km}^2\text{)}}$$ | Directa | SDA / SAC |
-| `INF-001` | **Infraestructura** | Parques IDRD por 10k habitantes | $$t_{\text{parq}} = \frac{\text{Parques IDRD}}{\text{Población Total}} \times 10\,000$$ | Inversa | IDRD / DANE |
-| `VUL-001` | **Vulnerabilidad** | Vendedores informales RIVI por 10k hab | $$t_{\text{rivi}} = \frac{\text{Vendedores RIVI}}{\text{Población Total}} \times 10\,000$$ | Directa | IPES / RIVI |
-| `SEG-001` | **Seguridad** | Cuadrantes de policía por 10k hab | $$t_{\text{cuad}} = \frac{\text{Cuadrantes MEBOG}}{\text{Población Total}} \times 10\,000$$ | Inversa | MEBOG / SCJ |
+| `EDU-001` | **Educación** | Cupos escolares por 1k hab (5–17 años) | $t_{\text{edu}} = \frac{\text{Cupos Regular SED}}{\text{Población 5-17}} \times 1000$ | Inversa | SED / DANE |
+| `SAL-001` | **Salud** | Sedes IPS por 10k habitantes | $t_{\text{ips}} = \frac{\text{Sedes IPS (REPS)}}{\text{Población Total}} \times 10000$ | Inversa | SDS / REPS |
+| `MOV-001` | **Movilidad** | Densidad de estaciones y paraderos | $d_{\text{mov}} = \frac{\text{Estaciones TM} + \text{Paraderos SITP}}{\text{Área Localidad (km}^2\text{)}}$ | Inversa | TransMilenio / IDECA |
+| `AMB-001` | **Ambiente** | Conflictos ambientales SAC por km² | $d_{\text{sac}} = \frac{\text{Eventos Conflicto SAC}}{\text{Área Localidad (km}^2\text{)}}$ | Directa | SDA / SAC |
+| `INF-001` | **Infraestructura** | Parques IDRD por 10k habitantes | $t_{\text{parq}} = \frac{\text{Parques IDRD}}{\text{Población Total}} \times 10000$ | Inversa | IDRD / DANE |
+| `VUL-001` | **Vulnerabilidad** | Vendedores informales RIVI por 10k hab | $t_{\text{rivi}} = \frac{\text{Vendedores RIVI}}{\text{Población Total}} \times 10000$ | Directa | IPES / RIVI |
+| `SEG-001` | **Seguridad** | Cuadrantes de policía por 10k hab | $t_{\text{cuad}} = \frac{\text{Cuadrantes MEBOG}}{\text{Población Total}} \times 10000$ | Inversa | MEBOG / SCJ |
 
 > [!NOTE]
 > **Definición de Polaridad**:
-> - **Directa**: A mayor valor del indicador, mayor es la carencia/riesgo (ej. conflictos ambientales o informalidad).
-> - **Inversa**: A mayor valor del indicador, mayor es la dotación/bienestar; por tanto, se invierte para que su déficit incremente la prioridad (ej. cupos escolares, camas hospitalarias, parques).
+> - **Directa (+)**: A mayor valor del indicador, mayor es la carencia/riesgo (ej. conflictos ambientales o informalidad).
+> - **Inversa (-)**: A mayor valor del indicador, mayor es la dotación/bienestar; por tanto, se invierte para que su déficit incremente la prioridad (ej. cupos escolares, camas hospitalarias, parques).
 
 ---
 
@@ -74,23 +74,35 @@ A continuación se detalla la formulación de cada indicador base integrado en e
 
 Para cada localidad $i \in \{1, \dots, 20\}$ y cada dimensión $j \in \{1, \dots, 7\}$:
 
-* **Para polaridad Directa (+)**:
-  $$z_{i,j} = \frac{x_{i,j} - \min_{k}(x_{k,j})}{\max_{k}(x_{k,j}) - \min_{k}(x_{k,j})}$$
+**Para polaridad Directa (+)**:
 
-* **Para polaridad Inversa (-)**:
-  $$z_{i,j} = \frac{\max_{k}(x_{k,j}) - x_{i,j}}{\max_{k}(x_{k,j}) - \min_{k}(x_{k,j})}$$
+$$
+z_{i,j} = \frac{x_{i,j} - \min_{k}(x_{k,j})}{\max_{k}(x_{k,j}) - \min_{k}(x_{k,j})}
+$$
 
-Donde $z_{i,j} \in [0, 1]$, donde $1$ representa la máxima carencia relativa distrital.
+**Para polaridad Inversa (-)**:
+
+$$
+z_{i,j} = \frac{\max_{k}(x_{k,j}) - x_{i,j}}{\max_{k}(x_{k,j}) - \min_{k}(x_{k,j})}
+$$
+
+Donde $z_{i,j} \in [0, 1]$, siendo $1$ la representación de la máxima carencia relativa en el Distrito.
 
 ### 3.2. Agregación Lineal Ponderada (Modelo Base)
 
-$$\text{IPT}_i^{\text{base}} = 100 \times \sum_{j=1}^7 w_j \cdot z_{i,j}, \quad \text{con } \sum_{j=1}^7 w_j = 1$$
+$$
+\text{IPT}_i^{\text{base}} = 100 \times \sum_{j=1}^7 w_j \cdot z_{i,j}, \quad \text{donde } \sum_{j=1}^7 w_j = 1
+$$
 
-### 3.3. Agregación No Compensatoria (Maziotta-Pareto / Geométrica)
+### 3.3. Agregación No Compensatoria (Maziotta-Pareto / Media Geométrica)
 
-Para evitar que una excelente dotación en una dimensión enmascare un déficit crítico en otra (compensación perfecta), se evalúa la formulación geométrica:
+Para evitar que una excelente dotación en una dimensión enmascare un déficit crítico en otra (compensación perfecta), se implementa la agregación no compensatoria:
 
-$$\text{IPT}_i^{\text{geom}} = 100 \times \left( \prod_{j=1}^7 (z_{i,j} + \epsilon)^{w_j} \right)$$
+$$
+\text{IPT}_i^{\text{geom}} = 100 \times \left( \prod_{j=1}^7 (z_{i,j} + \epsilon)^{w_j} \right)
+$$
+
+Donde $\epsilon = 10^{-4}$ es una constante de estabilidad numérica que evita indeterminaciones ante privaciones nulas.
 
 ---
 
@@ -104,8 +116,14 @@ Para evaluar la robustez frente a decisiones metodológicas, se compararon 5 esc
 4. **Escenario 4 (Sin Informalidad RIVI)**: Evaluación sin el componente de economía informal.
 5. **Escenario 5 (Core Esencial de Equipamientos)**: Modelo minimalista de servicios básicos indispensables.
 
-### Remuestreo Bootstrap Dirichlet ($B = 1.000$ réplicas)
-Se generaron $1.000$ conjuntos de ponderaciones aleatorias extraídas de una distribución $\text{Dirichlet}(\alpha_1, \dots, \alpha_7)$ para calcular los intervalos de confianza empíricos al 95% ($\text{IC}_{95\%}$) y el **Ranking de Consenso Distrital**.
+### Remuestreo Bootstrap Dirichlet ($B = 1000$ réplicas)
+Se generaron $1000$ conjuntos de ponderaciones aleatorias extraídas de una distribución Dirichlet:
+
+$$
+\{w^{(b)}\}_{b=1}^{1000} \sim \text{Dirichlet}(\alpha_1, \dots, \alpha_7), \quad \alpha_j = 1
+$$
+
+Con ello se calcularon los intervalos de confianza empíricos al 95% ($\text{IC}_{95\%}$) y el **Ranking de Consenso Distrital**.
 
 ---
 
@@ -113,7 +131,7 @@ Se generaron $1.000$ conjuntos de ponderaciones aleatorias extraídas de una dis
 
 A continuación se presentan los resultados certificados del modelo para el Distrito Capital:
 
-| Código | Localidad | IPT Base | $\text{IC}_{\text{inf}}^{95\%}$ | $\text{IC}_{\text{sup}}^{95\%}$ | Ranking Base | Ranking Consenso | Nivel de Prioridad | Nivel de Confianza |
+| Código | Localidad | IPT Base | IC 95% Inf. | IC 95% Sup. | Ranking Base | Ranking Consenso | Nivel de Prioridad | Nivel de Confianza |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `05` | **USME** | **65.59** | 32.1 | 87.3 | #3 | **#1** | 🔴 **Alta** | Alta |
 | `18` | **RAFAEL URIBE URIBE** | **70.36** | 41.7 | 88.0 | #1 | **#2** | 🔴 **Alta** | Alta |
